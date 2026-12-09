@@ -7,6 +7,8 @@ class CatalogScreen {
   get cartButton() { return $(byId('cartRL')) }
   get sortPriceAscending() { return $(byId('priceAscCL')) }
   get productTitles() { return $$(byId('titleTV')) }
+  // the app opens the product detail from the product image, not the title
+  get productImages() { return $$(byId('productIV')) }
   get productPrices() { return $$(byId('priceTV')) }
 
   async openMenuItem(label: string): Promise<void> {
@@ -25,8 +27,8 @@ class CatalogScreen {
   }
 
   async openFirstProduct(): Promise<void> {
-    const titles = await this.productTitles
-    const first = titles[0]
+    const images = await this.productImages
+    const first = images[0]
     await first.waitForDisplayed()
     await first.click()
   }
