@@ -19,6 +19,8 @@ describe('Product catalog', () => {
   it('sorts products by price, ascending', async () => {
     await CatalogScreen.sortButton.click()
     await CatalogScreen.sortPriceAscending.click()
+    // the dialog closes and the list re-renders in the chosen order
+    await CatalogScreen.sortPriceAscending.waitForDisplayed({ reverse: true })
 
     const prices = await CatalogScreen.visiblePrices()
     expect(prices.length).toBeGreaterThan(1)

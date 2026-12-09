@@ -18,13 +18,15 @@ class CatalogScreen {
   }
 
   async firstProductTitle(): Promise<string> {
-    const first = this.productTitles[0]
+    const titles = await this.productTitles
+    const first = titles[0]
     await first.waitForDisplayed()
     return first.getText()
   }
 
   async openFirstProduct(): Promise<void> {
-    const first = this.productTitles[0]
+    const titles = await this.productTitles
+    const first = titles[0]
     await first.waitForDisplayed()
     await first.click()
   }
@@ -32,7 +34,7 @@ class CatalogScreen {
   /** Visible prices as numbers, e.g. "$29.99" -> 29.99 */
   async visiblePrices(): Promise<number[]> {
     const prices: number[] = []
-    for (const el of this.productPrices) {
+    for (const el of await this.productPrices) {
       const text = await el.getText()
       prices.push(parseFloat(text.replace('$', '')))
     }
